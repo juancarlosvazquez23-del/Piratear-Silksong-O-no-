@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Votación</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .poll-container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .option-card {
+            flex: 1;
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Efecto hover para simular interactividad */
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Colores solicitados */
+        .blue {
+            background-color: #0056b3;
+        }
+
+        .red {
+            background-color: #d9534f;
+        }
+
+        .vote-count {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .vote-btn {
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .blue .vote-btn { color: #0056b3; }
+        .red .vote-btn { color: #d9534f; }
+
+        .vote-btn:hover {
+            background: #e6e6e6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poll-container">
+        <h1>¿Que elijes?</h1>
+        
+        <div class="options-container">
+            <div class="option-card blue">
+                <h2>Piratear Silksong</h2>
+                <span class="vote-count" id="count-blue">0</span>
+                <button class="vote-btn" id="btn-blue">Votar</button>
+            </div>
+
+            <div class="option-card red">
+                <h2>Comprarlo</h2>
+                <span class="vote-count" id="count-red">0</span>
+                <button class="vote-btn" id="btn-red">Votar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Usamos localStorage para que los votos persistan aunque cierres el navegador
+        
+        // 1. Inicializar los votos base si es la primera vez que se entra
+        if (localStorage.getItem('blueVotes') === null) {
+            localStorage.setItem('blueVotes', '85'); // Inicia en 85
+        }
+        if (localStorage.getItem('redVotes') === null) {
+            localStorage.setItem('redVotes', '25'); // Inicia en 25
+        }
+
+        // 2. Obtener los votos actuales almacenados
+        let blueVotes = parseInt(localStorage.getItem('blueVotes'));
+        let redVotes = parseInt(localStorage.getItem('redVotes'));
+
+        // 3. Regla especial: Sumar 5 votos al azul automáticamente al abrir/recargar la página
+        blueVotes += 5;
+        localStorage.setItem('blueVotes', blueVotes);
+
+        // Referencias a los elementos de la página
+        const countBlueEl = document.getElementById('count-blue');
+        const countRedEl = document.getElementById('count-red');
+        const btnBlue = document.getElementById('btn-blue');
+        const btnRed = document.getElementById('btn-red');
+
+        // Función para pintar los números actualizados en pantalla
+        function actualizarPantalla() {
+            countBlueEl.textContent = blueVotes;
+            countRedEl.textContent = redVotes;
+        }
+
+        // 4. Eventos para cuando el usuario haga clic en los botones de votar
+        btnBlue.addEventListener('click', () => {
+            blueVotes++;
+            localStorage.setItem('blueVotes', blueVotes);
+            actualizarPantalla();
+        });
+
+        btnRed.addEventListener('click', () => {
+            redVotes++;
+            localStorage.setItem('redVotes', redVotes);
+            actualizarPantalla();
+        });
+
+        // Mostrar los datos iniciales al cargar
+        actualizarPantalla();
+    </script>
+</body>
+</html>
